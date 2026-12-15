@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+*.log
+# chaves privadas / service account
+*serviceAccount*.json
+*.sqlite
