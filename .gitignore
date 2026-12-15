@@ -4,4 +4,3 @@ dist/
 *.log
 # chaves privadas / service account
 *serviceAccount*.json
-*.sqlite

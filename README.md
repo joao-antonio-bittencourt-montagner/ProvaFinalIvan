@@ -4,8 +4,9 @@ FACET-SNP-310 – Trabalho Final (2026.2)
 
 ## Integrantes
 
-- Nome completo – @usuario-github
-- Nome completo – @usuario-github
+- Anna Carolina Nicacio Neves
+- João Antônio Bittencourt Montagner
+- Guilherme Viana Priori
 
 ## Tema, entidades e funcionalidades
 
@@ -30,7 +31,7 @@ Sistema para organizar uma agenda de eventos (palestras, shows, corridas etc.).
 **Tecnologias**
 
 - Front-end: Vue 3 + Vite, Vue Router, Pinia, Vuetify 3, Axios
-- Back-end: Node.js + Express, MySQL (`mysql2/promise`), `jsonwebtoken`, `bcryptjs`
+- Back-end: Node.js + Express 5, MySQL (`mysql2/promise`), `jsonwebtoken`, `bcryptjs`
 
 ## Autenticação
 
@@ -38,7 +39,7 @@ Sistema para organizar uma agenda de eventos (palestras, shows, corridas etc.).
 
 - `POST /login` confere e-mail e senha na tabela `usuarios`; a senha é gravada com hash bcrypt.
 - O token é assinado com `JWT_SECRET` do `.env` e expira conforme `JWT_EXPIRES_IN` (padrão `1h`).
-- O middleware `middlewares/verifyToken.js` é aplicado a todas as rotas de `/eventos` e `/categorias`. Token ausente, mal formado, inválido ou expirado recebe **401**.
+- O middleware `verifyToken` (`auth/jwt.js`) é aplicado a todas as rotas de `/eventos` e `/categorias`. Token ausente, mal formado, inválido ou expirado recebe **401**.
 - No front, o token fica no `localStorage` (sessão mantida após F5) e é enviado como `Authorization: Bearer <token>`. Qualquer 401/403 encerra a sessão e volta ao login.
 
 **Usuário de teste** (criado pelo `schema.sql`):
@@ -59,7 +60,7 @@ Pré-requisitos: Node.js 18+ e MySQL 8 (ou MariaDB).
 
 1. Banco: `mysql -u USUARIO -p < backend/schema.sql`
 2. Back-end: `cd backend && cp .env.example .env && npm install && npm run dev`
-   (ajuste `DB_USER`, `DB_PASSWORD` e `JWT_SECRET` no `.env`)
+   (ajuste `DB_USER`, `DB_PASS` e `JWT_SECRET` no `.env`)
 3. Front-end: `cd frontend && cp .env.example .env && npm install && npm run dev`
 
 Acesse http://localhost:5173. A API roda em http://localhost:3000.

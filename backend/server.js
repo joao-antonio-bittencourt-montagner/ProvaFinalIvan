@@ -1,20 +1,30 @@
-import 'dotenv/config'
-import app from './index.js'
-import { pool } from './db/mysql.js'
+import express from 'express';
+import dotenv from 'dotenv';
+import index from './index.js'
+import cors from 'cors';
+dotenv.config();
+const app = express();
 
-const PORT = process.env.PORT || 3000
+// Middlewares
+app.use(cors()); // enable CORS
+app.use(express.json()); // converter request body to JSON
+app.use('/', index); // use index.js for routing
 
-if (!process.env.JWT_SECRET) {
-  console.error('JWT_SECRET não definido no .env')
-  process.exit(1)
-}
+// Rota inexistente
+app.use((req, res) => {
+    res.status(404).json({ error: 'Rota não encontrada' });
+});
 
-app.listen(PORT, async () => {
-  console.log(`API rodando em http://localhost:${PORT}`)
-  try {
-    await pool.query('SELECT 1')
-    console.log(process.env.DB_CLIENT === 'sqlite' ? 'Banco de teste SQLite pronto' : 'Conectado ao MySQL')
-  } catch (err) {
-    console.error('Falha ao conectar no banco:', err.message)
-  }
+// JSON mal formado no corpo da requisição e erros não tratados
+app.use((err, req, res, next) => {
+    if (err.type === 'entity.parse.failed') {
+        return res.status(400).json({ error: 'JSON inválido no corpo da requisição' });
+    }
+    console.error(err);
+    res.status(500).json({ error: 'Erro interno do servidor' });
+});
+
+const port = process.env.PORT || 3000;
+app.listen(port, () => {
+    console.log(`Server is running on port ${port}`)
 })

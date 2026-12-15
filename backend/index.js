@@ -1,30 +1,16 @@
-import express from 'express'
-import cors from 'cors'
-import routes from './routes/index.js'
+import express from 'express';
+import authRouter from './routes/auth.js';
+import eventosRouter from './routes/eventos.js';
+import categoriasRouter from './routes/categorias.js';
+import { verifyToken } from './auth/jwt.js'; // middleware de verificação do token
 
-const app = express()
+const router = express.Router();
 
-app.use(cors({ origin: process.env.CORS_ORIGIN || '*' }))
-app.use(express.json())
+// Rotas públicas (login e cadastro de usuário)
+router.use('/', authRouter);
 
-app.get('/', (req, res) => {
-  res.json({ api: 'Agenda de Eventos', status: 'ok' })
-})
+// Rotas protegidas: todas as rotas das duas entidades exigem token válido
+router.use('/eventos', verifyToken, eventosRouter);
+router.use('/categorias', verifyToken, categoriasRouter);
 
-app.use(routes)
-
-// Rota inexistente
-app.use((req, res) => {
-  res.status(404).json({ erro: 'Rota não encontrada' })
-})
-
-// JSON mal formado e erros não tratados
-app.use((err, req, res, next) => {
-  if (err.type === 'entity.parse.failed') {
-    return res.status(400).json({ erro: 'JSON inválido no corpo da requisição' })
-  }
-  console.error(err)
-  res.status(500).json({ erro: 'Erro interno do servidor' })
-})
-
-export default app
+export default router;

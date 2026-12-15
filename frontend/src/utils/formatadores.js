@@ -28,6 +28,7 @@ export function tokenExpirado(token) {
 export function mensagemErro(err, padrao = 'Ocorreu um erro') {
   const data = err?.response?.data
   if (data?.detalhes?.length) return data.detalhes.join('; ')
+  if (data?.error) return data.error
   if (data?.erro) return data.erro
   if (err?.code === 'ERR_NETWORK') return 'Não foi possível conectar à API'
   return padrao
