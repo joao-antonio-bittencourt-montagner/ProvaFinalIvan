@@ -10,7 +10,7 @@ FACET-SNP-310 – Trabalho Final (2026.2)
 
 ## Tema, entidades e funcionalidades
 
-Sistema para organizar uma agenda de eventos (palestras, shows, corridas etc.).
+Sistema para organizar uma agenda de eventos, como palestras, shows, e corridas.
 
 **Entidades** (relação 1:N — cada evento pertence a uma categoria):
 
