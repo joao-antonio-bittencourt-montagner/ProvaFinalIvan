@@ -56,16 +56,37 @@ npm run criar-usuario -- "Fulano" fulano@email.com senha123
 
 ## Como executar
 
-Pré-requisitos: Node.js 18+ e MySQL 8 (ou MariaDB).
+Pré-requisitos: Node.js 18+ e MySQL 8.
 
 1. Banco: `mysql -u USUARIO -p < backend/schema.sql`
 2. Back-end: `cd backend && cp .env.example .env && npm install && npm run dev`
-   (ajuste `DB_USER`, `DB_PASS` e `JWT_SECRET` no `.env`)
+   (no `.env`, ajuste `DB_USER`, `DB_PASS` e `JWT_SECRET`)
 3. Front-end: `cd frontend && cp .env.example .env && npm install && npm run dev`
 
-Acesse http://localhost:5173. A API roda em http://localhost:3000.
+Acesse http://localhost:5173 e entre com o usuário de teste. A API roda em http://localhost:3000.
 
-> No Windows (PowerShell), use `copy .env.example .env` no lugar de `cp`.
+### No Windows (PowerShell)
+
+O PowerShell não aceita o redirecionamento `<`. Use:
+
+```powershell
+# 1. Banco (ou abra backend/schema.sql no MySQL Workbench e execute com o raio)
+cd backend
+& "C:\Program Files\MySQL\MySQL Server 8.0\bin\mysql.exe" -u root -p -e "source schema.sql"
+
+# 2. Back-end (terminal 1)
+copy .env.example .env    # edite DB_PASS e JWT_SECRET
+npm install
+npm run dev               # deve mostrar: Server is running on port 3000
+
+# 3. Front-end (terminal 2)
+cd ..\frontend
+copy .env.example .env
+npm install
+npm run dev               # abre em http://localhost:5173
+```
+
+Teste rápido da API: http://localhost:3000/eventos deve responder `{"error":"Token não informado"}` (401).
 
 ## Rotas da API
 
