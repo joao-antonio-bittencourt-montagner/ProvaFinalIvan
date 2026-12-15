@@ -4,3 +4,6 @@ dist/
 *.log
 # chaves privadas / service account
 *serviceAccount*.json
+# IDE
+.idea/
+.vscode/
