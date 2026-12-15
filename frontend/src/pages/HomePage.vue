@@ -1,6 +1,6 @@
 <template>
   <v-container>
-    <h1 class="text-h5 mb-1">Olá, {{ auth.usuario?.nome }}!</h1>
+    <h1 class="text-h5 mb-1">{{ saudacao }}, {{ auth.usuario?.nome }}!</h1>
     <p class="text-medium-emphasis mb-6">Resumo da sua agenda de eventos.</p>
 
     <v-row>
@@ -21,7 +21,10 @@
     </v-row>
 
     <v-card class="mt-6">
-      <v-card-title>Próximos eventos</v-card-title>
+      <v-card-title class="d-flex align-center">
+        <v-icon icon="mdi-calendar-clock" color="primary" class="mr-2" />
+        Próximos eventos
+      </v-card-title>
       <v-list v-if="proximos.length">
         <v-list-item
           v-for="e in proximos"
@@ -49,6 +52,14 @@ const ui = useUiStore()
 const eventos = ref([])
 const categorias = ref([])
 const carregando = ref(true)
+
+// Saudação de acordo com o horário atual
+const saudacao = computed(() => {
+  const hora = new Date().getHours()
+  if (hora < 12) return 'Bom dia'
+  if (hora < 18) return 'Boa tarde'
+  return 'Boa noite'
+})
 
 const hoje = new Date().toISOString().slice(0, 10)
 const proximos = computed(() => eventos.value.filter((e) => e.data_evento >= hoje).slice(0, 5))
